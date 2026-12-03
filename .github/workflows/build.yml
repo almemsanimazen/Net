@@ -15,6 +15,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # إصلاح مؤقت: المستودع الحالي يخزّن ملفات الواجهة في الجذر،
+      # بينما Dockerfile يتوقع web/ و deploy/. هذا ينقلها تلقائياً قبل البناء.
+      - name: Arrange project files
+        run: |
+          mkdir -p web deploy
+          for f in app.js index.html style.css; do
+            if [ -f "$f" ]; then mv "$f" web/; fi
+          done
+          for f in resolv.conf 02-container.rsc; do
+            if [ -f "$f" ]; then mv "$f" deploy/; fi
+          done
+
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - name: Log in to GHCR
