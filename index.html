@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060b14">
+<title>MikroTik AIOPS — منصة العمليات الذكية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306b6d4'/%3E%3Cpath d='M16 42V22l8 10 8-10 8 10 8-10v20' stroke='%23041018' stroke-width='5' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-dash" viewBox="0 0 24 24"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-balance" viewBox="0 0 24 24"><path d="M4 6h7M4 12h13M4 18h5M17 4v4M14 8h6M9 14v4M6 18h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 4v4M8 13h.01M16 13h.01M9 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="3" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-diag" viewBox="0 0 24 24"><path d="M3 12h4l2-6 3 12 2.5-7 1.5 1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-events" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h8M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-.7 4.5M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-router" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6 12h.01M9 12h.01M6 20v-3M18 20v-3M12 20v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 17l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a15 15 0 0 1 18 0M6 13a10 10 0 0 1 12 0M9.5 16.5a5 5 0 0 1 5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v5M12 17.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginScreen" class="login hidden">
+  <div class="login-card">
+    <div class="logo">
+      <svg width="58" height="58" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><path d="M15 43V21l8.5 11L32 21l8.5 11L49 21v22" stroke="#04121c" stroke-width="5" fill="none" stroke-linejoin="round"/></svg>
+    </div>
+    <h1>MikroTik AIOPS</h1>
+    <p>منصة العمليات الذكية لشبكات ميكروتيك</p>
+    <input id="loginPass" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+    <div id="loginErr" class="login-err"></div>
+    <button id="loginBtn" class="btn primary" style="width:100%;padding:12px">دخول</button>
+    <p class="faint" style="margin-top:18px;font-size:10.5px">AIOPS v1.0 — تعمل داخل حاوية على RouterOS</p>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="logo" width="36" height="36" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="url(#bg1)"/><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><path d="M15 43V21l8.5 11L32 21l8.5 11L49 21v22" stroke="#04121c" stroke-width="5" fill="none" stroke-linejoin="round"/></svg>
+      <div>
+        <div class="brand-name">MikroTik AIOPS</div>
+        <div class="brand-sub">العمليات الذكية للشبكة</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="overview"><svg><use href="#i-dash"/></svg> نظرة عامة</button>
+      <button class="nav-item" data-page="wans"><svg><use href="#i-wan"/></svg> خطوط الإنترنت</button>
+      <button class="nav-item" data-page="balance"><svg><use href="#i-balance"/></svg> موازنة الحمل</button>
+      <button class="nav-item" data-page="assistant"><svg><use href="#i-bot"/></svg> المساعد الذكي</button>
+      <button class="nav-item" data-page="diagnostics"><svg><use href="#i-diag"/></svg> التشخيص</button>
+      <button class="nav-item" data-page="events"><svg><use href="#i-events"/></svg> السجلات <span id="navAlerts" class="count hidden">0</span></button>
+      <button class="nav-item" data-page="settings"><svg><use href="#i-settings"/></svg> الإعدادات</button>
+    </nav>
+    <div class="side-foot">
+      <div class="dotline"><span id="sideDot" class="dot unknown"></span><span id="sideStatus">جارٍ الاتصال…</span></div>
+      <div>AIOPS v<span id="sideVersion">1.0.0</span> · RouterOS 7</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="page-title">
+        <h1 id="pageTitle">نظرة عامة</h1>
+        <p id="pageSub">حالة الشبكة والخطوط في الوقت الحقيقي</p>
+      </div>
+      <div class="top-actions">
+        <div class="router-chip">
+          <svg width="19" height="19" style="color:var(--cyan)"><use href="#i-router"/></svg>
+          <div>
+            <div class="name" id="routerName">—</div>
+            <div class="meta" id="routerMeta">—</div>
+          </div>
+          <span id="routerDot" class="dot unknown"></span>
+        </div>
+        <div class="switch-wrap">
+          <button id="autopilotBtn" class="switch" title="التوزيع التلقائي"></button>
+          <span>تلقائي</span>
+        </div>
+        <button id="refreshBtn" class="btn ghost sm" title="تحديث"><svg><use href="#i-refresh"/></svg></button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner err hidden"></div>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section id="page-overview" class="page">
+      <div class="kpis">
+        <div class="card kpi">
+          <div class="score-ring">
+            <svg width="76" height="76" viewBox="0 0 76 76">
+              <circle cx="38" cy="38" r="32" fill="none" stroke="rgba(148,163,184,.13)" stroke-width="6"/>
+              <circle id="scoreRing" cx="38" cy="38" r="32" fill="none" stroke="#22d3ee" stroke-width="6"
+                      stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" style="transition:stroke-dashoffset .8s"/>
+            </svg>
+            <div class="score-num" id="scoreNum">—</div>
+          </div>
+          <div>
+            <div class="kpi-label">صحة الشبكة</div>
+            <div class="kpi-value" id="scoreText" style="font-size:19px">—</div>
+            <div class="kpi-sub" id="scoreSub">بانتظار البيانات</div>
+          </div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-icon"><svg><use href="#i-wan"/></svg></div>
+          <div>
+            <div class="kpi-label">الخطوط النشطة</div>
+            <div class="kpi-value" id="kpiWans">—</div>
+            <div class="kpi-sub" id="kpiWansSub">—</div>
+          </div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-icon" style="color:var(--green);background:rgba(52,211,153,.09)"><svg><use href="#i-speed"/></svg></div>
+          <div>
+            <div class="kpi-label">الصبيب الإجمالي</div>
+            <div class="kpi-value" id="kpiRx">—</div>
+            <div class="kpi-sub" id="kpiTx">—</div>
+          </div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-icon" style="color:var(--amber);background:rgba(251,191,36,.08)"><svg><use href="#i-clock"/></svg></div>
+          <div>
+            <div class="kpi-label">متوسط زمن الاستجابة</div>
+            <div class="kpi-value" id="kpiLat">—</div>
+            <div class="kpi-sub" id="kpiLatSub">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="wanCards" class="wan-grid"></div>
+
+      <div class="grid-main">
+        <div class="card">
+          <div class="card-head">
+            <div><h2>حركة المرور</h2><div class="sub">آخر 15 دقيقة · Mbps</div></div>
+            <div id="trafficLegend" class="legend"></div>
+          </div>
+          <div class="chart-wrap"><canvas id="trafficChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>تحليل الذكاء الاصطناعي</h2>
+            <span id="aiModeBadge" class="badge-ai">محرك محلي</span>
+          </div>
+          <div id="insightsList" class="insights"></div>
+        </div>
+      </div>
+
+      <div class="grid-half">
+        <div class="card">
+          <div class="card-head">
+            <div><h2>زمن الاستجابة</h2><div class="sub">مللي ثانية لكل خط</div></div>
+            <div id="latencyLegend" class="legend"></div>
+          </div>
+          <div class="chart-wrap" style="height:190px"><canvas id="latencyChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>أحدث الأحداث</h2>
+            <button class="btn ghost sm" data-page-link="events">عرض الكل</button>
+          </div>
+          <div id="eventList" class="events"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WANS ============ -->
+    <section id="page-wans" class="page hidden">
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-head">
+          <div><h2>روابط الإنترنت (WAN)</h2><div class="sub">مراقبة الجودة وإدارة الواجهات</div></div>
+          <span class="badge-ai" id="wanCountBadge">—</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>الخط</th><th>الحالة</th><th>العنوان / البوابة</th><th>زمن</th><th>فقدان</th>
+              <th>صبيب ↓/↑</th><th>الصحة</th><th>الحصة</th><th>إجراءات</th>
+            </tr></thead>
+            <tbody id="wanTable"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="grid-half">
+        <div class="card">
+          <div class="card-head"><h2>توزيع الحصص الحالي</h2></div>
+          <div id="wanShareBars"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>ملاحظات تشغيلية</h2></div>
+          <div class="muted" style="font-size:12.5px;line-height:1.9">
+            <p style="margin-top:0">• تعتمد المنصة على فحص Ping مستمر عبر كل واجهة لاكتشاف الانقطاع قبل أن يلاحظه المستخدم.</p>
+            <p>• عند تفعيل «تلقائي» يتم استبعاد الخط المتوقف وإعادة توزيع قنوات PCC تلقائياً خلال دقيقة.</p>
+            <p>• إيقاف واجهة WAN يدوياً يقطع جلساتها القائمة؛ استخدمه بحذر.</p>
+            <p style="margin-bottom:0">• بعد أي تغيير في الأوزان اضغط «تطبيق» من صفحة موازنة الحمل لتحديث قواعد الراوتر.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BALANCE ============ -->
+    <section id="page-balance" class="page hidden">
+      <div class="balance-grid">
+        <div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-head">
+              <div><h2>خطة التوزيع</h2><div class="sub">Per-Connection Classifier على RouterOS</div></div>
+              <span id="balanceStatus" class="pill unknown">—</span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>استراتيجية التوزيع</label>
+                <select id="balanceStrategy">
+                  <option value="both-addresses-and-ports">عناوين ومنافذ الاتصال (أفضل توزيع)</option>
+                  <option value="both-addresses">عناوين الاتصال فقط (توافق أعلى)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>عدد القنوات (Buckets)</label>
+                <input id="balanceBuckets" disabled value="—">
+              </div>
+            </div>
+            <div style="margin-top:16px" id="weightsList"></div>
+            <div class="dist-bar" id="distBar"></div>
+            <div class="dist-legend" id="distLegend"></div>
+            <div class="form-actions">
+              <button id="btnApply" class="btn primary"><svg><use href="#i-play"/></svg> تطبيق على الراوتر</button>
+              <button id="btnPreview" class="btn"><svg><use href="#i-eye"/></svg> معاينة السكربت</button>
+              <button id="btnRebalance" class="btn"><svg><use href="#i-refresh"/></svg> إعادة توزيع الآن</button>
+              <button id="btnRemove" class="btn danger"><svg><use href="#i-trash"/></svg> إزالة الإعدادات</button>
+            </div>
+            <div id="balanceLog" class="log-box hidden" style="margin-top:14px"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>ماذا سيحدث على الراوتر؟</h2></div>
+            <div class="muted" style="font-size:12.5px;line-height:1.95">
+              <p style="margin-top:0">عند التطبيق تُنشئ المنصة <b>جداول توجيه مستقلة</b> لكل خط، ومساراً افتراضياً بفحص <span class="mono">check-gateway=ping</span>، وقواعد NAT للمصادرة، ثم قواعد <b>PCC</b> في سلسلة prerouting تصنع اتصالات متوازنة حسب الأوزان المحسوبة من صحة كل خط.</p>
+              <p>كل الكائنات تحمل وسم <span class="mono">AIOPS:v1</span> لذلك يمكن حذفها بالكامل بضغطة واحدة دون المساس بإعداداتك الأخرى.</p>
+              <p style="margin-bottom:0">الاتصالات القائمة قد تبقى على مسارها القديم حتى تنتهي؛ التوزيع الجديد يظهر تدريجياً مع الاتصالات الجديدة.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-head"><h2>حالة التطبيق</h2></div>
+            <div id="balanceStats"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>ملخص الأوزان</h2></div>
+            <div id="balanceWeights"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ASSISTANT ============ -->
+    <section id="page-assistant" class="page hidden">
+      <div class="chat-layout">
+        <div class="card chat-card">
+          <div class="chat-head">
+            <div class="who">
+              <div class="avatar"><svg width="19" height="19"><use href="#i-bot"/></svg></div>
+              <div>
+                <div style="font-weight:600;font-size:13.5px">مساعد AIOPS</div>
+                <div class="faint" style="font-size:10.5px" id="assistantMode">تحليل محلي على بيانات الشبكة</div>
+              </div>
+            </div>
+            <span class="badge-ai" id="llmBadge">محلي</span>
+          </div>
+          <div id="chatBox" class="chat-box"></div>
+          <div class="chat-input">
+            <textarea id="chatInput" placeholder="اسأل عن أداء الشبكة أو اطلب تشخيصاً…" rows="1"></textarea>
+            <button id="chatSend" class="btn primary" style="padding:0 18px">إرسال</button>
+          </div>
+        </div>
+        <div class="chat-side">
+          <div class="card">
+            <div class="card-head"><h2>أسئلة مقترحة</h2></div>
+            <div class="chips" id="chatChips">
+              <button class="chip">لماذا الشبكة بطيئة؟</button>
+              <button class="chip">حلل انقطاع أحد الخطوط</button>
+              <button class="chip">كيف أضبط موازنة الحمل؟</button>
+              <button class="chip">هل هناك خط محمّل أكثر من اللازم؟</button>
+              <button class="chip">راجع أمان الراوتر</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>ما يمكنه فعله</h2></div>
+            <div class="muted" style="font-size:12px;line-height:1.9">
+              <p style="margin-top:0">• تشخيص أسباب البطء والانقطاع من قياسات حية.</p>
+              <p>• قراءة مسارات التوجيه وقواعد موازنة الحمل.</p>
+              <p>• اقتراح إعدادات RouterOS جاهزة للنسخ.</p>
+              <p style="margin-bottom:0">• مقارنة الخطوط واقتراح أوزان أفضل.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>المزود</h2></div>
+            <div id="llmInfo" class="muted" style="font-size:12px">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DIAGNOSTICS ============ -->
+    <section id="page-diagnostics" class="page hidden">
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-head"><div><h2>فحص الاتصال</h2><div class="sub">ينفّذ Ping من الراوتر عبر واجهة الخط المحدد</div></div></div>
+        <div class="form-grid">
+          <div class="field">
+            <label>الخط</label>
+            <select id="diagWan"></select>
+          </div>
+          <div class="field">
+            <label>الهدف</label>
+            <input id="diagTarget" value="1.1.1.1" placeholder="IP أو نطاق">
+          </div>
+          <div class="field">
+            <label>عدد الحزم</label>
+            <input id="diagCount" type="number" value="6" min="1" max="20">
+          </div>
+          <div class="field" style="justify-content:flex-end">
+            <button id="btnPing" class="btn primary"><svg><use href="#i-zap"/></svg> بدء الفحص</button>
+          </div>
+        </div>
+        <div id="diagResult" class="result-box"></div>
+      </div>
+      <div class="grid-half">
+        <div class="card">
+          <div class="card-head">
+            <h2>موارد الراوتر</h2>
+            <button id="btnResources" class="btn sm"><svg><use href="#i-cpu"/></svg> قراءة</button>
+          </div>
+          <div id="resourceResult"><div class="empty">اضغط «قراءة» لجلب بيانات الموارد الحية</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>مسارات التوجيه</h2>
+            <button id="btnRoutes" class="btn sm"><svg><use href="#i-diag"/></svg> عرض</button>
+          </div>
+          <div id="routesResult" class="table-wrap"><div class="empty">اعرض المسارات الافتراضية وقواعد AIOPS</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EVENTS ============ -->
+    <section id="page-events" class="page hidden">
+      <div class="card">
+        <div class="card-head">
+          <div><h2>سجل الأحداث</h2><div class="sub">آخر 300 حدث</div></div>
+          <select id="eventFilter" class="btn" style="padding:7px 10px">
+            <option value="all">كل المستويات</option>
+            <option value="critical">حرِج</option>
+            <option value="warning">تحذير</option>
+            <option value="info">معلومات</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الوقت</th><th>المستوى</th><th>الفئة</th><th>الحدث</th><th>التفاصيل</th></tr></thead>
+            <tbody id="eventsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="page-settings" class="page hidden">
+      <form id="settingsForm" onsubmit="return false">
+        <div class="card" style="margin-bottom:14px">
+          <div class="section-title">اتصال RouterOS</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>عنوان REST API</label>
+              <input id="setRosUrl" class="ltr" placeholder="https://172.18.0.1">
+              <span class="hint">يفضّل تفعيل www-ssl. العنوان الافتراضي داخل الحاوية هو 172.18.0.1</span>
+            </div>
+            <div class="field">
+              <label>المستخدم</label>
+              <input id="setUsername" class="ltr" placeholder="aiops">
+            </div>
+            <div class="field">
+              <label>كلمة المرور</label>
+              <input id="setPassword" class="ltr" type="password" placeholder="اتركها فارغة للإبقاء على الحالية">
+            </div>
+            <div class="field">
+              <label>خيارات</label>
+              <label class="check"><input id="setInsecure" type="checkbox"> تجاهل تحقق شهادة TLS (ذاتية التوقيع)</label>
+            </div>
+            <div class="field">
+              <label>فاصل المراقبة (ثوانٍ)</label>
+              <input id="setPoll" type="number" min="2" max="120">
+            </div>
+            <div class="field">
+              <label>فاصل فحص الجودة (ثوانٍ)</label>
+              <input id="setProbe" type="number" min="5" max="300">
+            </div>
+            <div class="field">
+              <label>عدد حزم الفحص</label>
+              <input id="setProbeCount" type="number" min="1" max="20">
+            </div>
+            <div class="field" style="justify-content:flex-end">
+              <button id="btnTest" class="btn"><svg><use href="#i-zap"/></svg> اختبار الاتصال</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px">
+          <div class="section-title">خطوط الإنترنت وموازنة الحمل</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الاسم</th><th>الواجهة</th><th>البوابة</th><th>هدف الفحص</th><th>الوزن</th><th>السعة Mbps</th><th></th></tr></thead>
+              <tbody id="wanEditor"></tbody>
+            </table>
+          </div>
+          <button id="btnAddWan" class="btn sm" style="margin-top:10px"><svg><use href="#i-plus"/></svg> إضافة خط</button>
+          <div class="form-grid" style="margin-top:16px">
+            <div class="field">
+              <label>واجهات الشبكة المحلية (مفصولة بفواصل)</label>
+              <input id="setLan" class="ltr" placeholder="bridge">
+              <span class="hint">تُطبق قواعد PCC على الحركة القادمة من هذه الواجهات فقط</span>
+            </div>
+            <div class="field">
+              <label>الخط الرئيسي لحركة الراوتر</label>
+              <select id="setRouterWan"></select>
+              <span class="hint">يُستخدم للمسار الافتراضي في الجدول main</span>
+            </div>
+            <div class="field">
+              <label>الاستراتيجية</label>
+              <select id="setStrategy">
+                <option value="both-addresses-and-ports">عناوين ومنافذ</option>
+                <option value="both-addresses">عناوين فقط</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>التحكم التلقائي</label>
+              <label class="check"><input id="setAutopilot" type="checkbox"> تفعيل المحرك التلقائي (اكتشاف وإعادة توزيع)</label>
+              <label class="check"><input id="setAutoApply" type="checkbox"> تطبيق التغييرات تلقائياً على الراوتر</label>
+              <label class="check"><input id="setManageDhcp" type="checkbox"> ضبط DHCP Client على عدم إضافة مسار افتراضي</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px">
+          <div class="section-title">الذكاء الاصطناعي (اختياري)</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>الحالة</label>
+              <label class="check"><input id="setLlmEnabled" type="checkbox"> تمكين المساعد التوليدي</label>
+              <span class="hint">بدون مفتاح يعمل المحرك التحليلي المحلي بكامل قواعد التشخيص</span>
+            </div>
+            <div class="field">
+              <label>عنوان الـ API</label>
+              <input id="setLlmBase" class="ltr" placeholder="https://api.openai.com/v1">
+            </div>
+            <div class="field">
+              <label>المفتاح</label>
+              <input id="setLlmKey" class="ltr" type="password" placeholder="اتركه فارغاً للإبقاء على الحالي">
+            </div>
+            <div class="field">
+              <label>الموديل</label>
+              <input id="setLlmModel" class="ltr" placeholder="gpt-4o-mini">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">الأمان والحفظ</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>كلمة مرور لوحة التحكم</label>
+              <input id="setUiPass" class="ltr" type="password" placeholder="اتركها فارغة للإبقاء على الحالية">
+            </div>
+            <div class="field">
+              <label>فاصل حفظ السجل (ثوانٍ)</label>
+              <input id="setSave" type="number" min="60" max="3600">
+              <span class="hint">الحفظ على الفلاش يتم على فترات لتقليل الاستهلاك؛ السجل الحي في الذاكرة</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="btnSaveSettings" class="btn primary"><svg><use href="#i-check"/></svg> حفظ الإعدادات</button>
+            <span id="settingsNote" class="faint" style="align-self:center;font-size:11.5px"></span>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- ================= MODAL / TOAST ================= -->
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle">—</h3>
+      <button class="modal-close" id="modalClose">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
